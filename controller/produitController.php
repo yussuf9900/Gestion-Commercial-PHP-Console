@@ -38,3 +38,15 @@ function archiverProduit(): void {
         echo "Produit non trouvé\n";
     }
 }
+
+function listerProduitsNonArchivesOrArchivesController() {
+    global $products, $productsArchived;
+    $choix = saisie("Voulez-vous lister les produits (1: Non-archivés, 2: Archivés) ? : ");
+    if ($choix === '2') {
+        echo "--- Produits Archivés ---\n";
+        listerProduits($productsArchived);
+    } else {
+        echo "--- Produits Non-Archivés ---\n";
+        listerProduits($products);
+    }
+}
