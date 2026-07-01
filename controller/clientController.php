@@ -17,3 +17,9 @@ function saveClient(){
     ];
     $clients[]=$newClient;
 }
+
+function listerClientsSansCommandesController() {
+    global $clients, $commandes;
+    $liste = obtenirClientsSansCommandes($clients, $commandes);
+    listerClients($liste);
+}
