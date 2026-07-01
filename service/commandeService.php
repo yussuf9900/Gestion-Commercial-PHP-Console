@@ -1,0 +1,2 @@
+<?php
+// Service Commande placeholder

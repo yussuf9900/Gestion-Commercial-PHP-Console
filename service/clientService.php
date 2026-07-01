@@ -1,0 +1,2 @@
+<?php
+// Service Client placeholder

@@ -1,0 +1,2 @@
+<?php
+// Controller Product placeholder
