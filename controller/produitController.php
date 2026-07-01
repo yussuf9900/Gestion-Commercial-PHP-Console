@@ -1,2 +1,28 @@
 <?php
-// Controller Product placeholder
+function saveProduct(){
+    global $products;
+    do {
+        $errors = [];
+        $libelle = saisie("Entrez le libellé: ");
+        required($libelle,$errors,"Le libellé est obligatoire");
+        unique($products,$libelle,$errors,"Ce libellé existe déjà");
+        
+        $prix = saisie("Entrez le prix: ");
+        required($prix,$errors,"Le prix est obligatoire", "prix");
+        positive($prix,$errors,"Le prix doit être positif", "prix");
+        
+        $quantite = saisie("Entrez la quantité: ");
+        required($quantite,$errors,"La quantité est obligatoire", "quantite");
+        positive($quantite,$errors,"La quantité doit être positive", "quantite");
+        
+        showError($errors);
+    } while (count($errors)!= 0);
+    
+    $newProduct=[
+        "ref"=>genererReference($products),
+        "libele" => $libelle,
+        "prix" => $prix,
+        "quantite" => $quantite
+    ];
+    $products[] = $newProduct;
+}
